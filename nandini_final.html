@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nandini is OLD now 😂</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  color: white;
+  background: #000;
+}
+
+/* ANIMATED AURORA BACKGROUND */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #000;
+  overflow: hidden;
+}
+.aurora::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(255, 0, 128, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(120, 0, 255, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 70%, rgba(0, 200, 255, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 80%, rgba(255, 100, 0, 0.2) 0%, transparent 45%);
+  animation: auroraMove 8s ease-in-out infinite alternate;
+}
+.aurora::after {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background:
+    radial-gradient(ellipse at 70% 60%, rgba(255, 50, 150, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 10%, rgba(0, 150, 255, 0.2) 0%, transparent 45%);
+  animation: auroraMove2 6s ease-in-out infinite alternate;
+}
+@keyframes auroraMove {
+  from { transform: translate(0,0) rotate(0deg); }
+  to   { transform: translate(5%, 8%) rotate(8deg); }
+}
+@keyframes auroraMove2 {
+  from { transform: translate(0,0) rotate(0deg); }
+  to   { transform: translate(-6%, -5%) rotate(-6deg); }
+}
+
+/* STARS */
+.stars { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--d) ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.05; } to { opacity: 0.9; } }
+
+/* CONFETTI */
+.conf-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+.conf { position: absolute; top: -20px; animation: cfall var(--fd) linear var(--fdelay) infinite; opacity: 0; }
+@keyframes cfall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* PAGES */
+.page {
+  display: none;
+  position: relative;
+  z-index: 10;
+  width: min(490px, 93vw);
+  background: rgba(10, 5, 25, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 80, 160, 0.3);
+  border-radius: 28px;
+  padding: 44px 36px 40px;
+  text-align: center;
+  box-shadow: 0 0 80px rgba(200, 0, 120, 0.18), 0 40px 80px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.page.active { display: block; animation: popIn 0.65s cubic-bezier(0.34,1.56,0.64,1) both; }
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.55) translateY(50px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 9vw, 2.9rem);
+  background: linear-gradient(120deg, #ff6b9d, #ffd93d, #ff6b00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  color: white;
+  margin-bottom: 16px;
+}
+
+.age-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff6b9d, #c800ff);
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  padding: 5px 18px;
+  border-radius: 99px;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 18px rgba(200,0,255,0.35);
+}
+
+.roast-box {
+  font-size: 0.9rem;
+  color: #d0cce0;
+  line-height: 1.78;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 18px 20px;
+  border-left: 4px solid #ff6b9d;
+  text-align: left;
+  margin: 18px 0 28px;
+}
+.roast-box strong { color: #ffd93d; }
+.roast-box em { color: #ff6b9d; }
+
+.big-e { font-size: 72px; display: block; margin-bottom: 10px; animation: wobble 2s ease-in-out infinite; }
+@keyframes wobble { 0%,100%{transform:rotate(-6deg) scale(1);}50%{transform:rotate(6deg) scale(1.12);} }
+
+.btn {
+  display: inline-block;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.15rem;
+  padding: 15px 38px;
+  border-radius: 99px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.btn:hover { transform: translateY(-3px) scale(1.05); }
+.btn:active { transform: scale(0.97); }
+.btn-pink { background: linear-gradient(135deg, #ff6b9d, #ff3c00); box-shadow: 0 8px 28px rgba(255,107,157,0.5); }
+
+/* CAKE */
+.cake-wrap { position: relative; display: inline-block; margin-bottom: 12px; }
+.cake-svg { width: 150px; height: 150px; filter: drop-shadow(0 10px 28px rgba(255,107,157,0.6)); }
+.flame { transform-origin: center bottom; animation: flicker 0.35s ease-in-out infinite alternate; }
+@keyframes flicker {
+  from { transform: scaleX(1) scaleY(1) rotate(-3deg); opacity: 1; }
+  to   { transform: scaleX(0.75) scaleY(1.25) rotate(3deg); opacity: 0.8; }
+}
+.smoke-puff { position: absolute; font-size: 22px; pointer-events: none; animation: puffUp 1.2s ease-out forwards; }
+@keyframes puffUp {
+  from { opacity: 1; transform: translateY(0) scale(0.5); }
+  to   { opacity: 0; transform: translateY(-80px) scale(2.5); }
+}
+
+/* COUNTDOWN */
+.countdown-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: 5rem;
+  color: #ffd93d;
+  text-shadow: 0 0 30px rgba(255,217,61,0.8);
+  animation: countPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  display: block;
+  margin: 8px 0;
+}
+@keyframes countPop {
+  from { transform: scale(0.3); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.blow-word {
+  font-family: 'Fredoka One', cursive;
+  font-size: 3.5rem;
+  background: linear-gradient(120deg, #6bcb77, #4d96ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: countPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  display: block;
+}
+.blow-hint { font-size: 0.9rem; color: #aaa; margin-bottom: 16px; line-height: 1.6; }
+
+/* GIFT */
+.gift-e { font-size: 90px; display: block; margin: 0 auto 14px; animation: float 1.8s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);} }
+.suspense { font-size: 0.92rem; color: #bbb; margin-bottom: 20px; line-height: 1.6; }
+.progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff6b9d, #ffd93d, #6bcb77); border-radius: 99px; transition: width 3s linear; }
+
+/* PHOTO */
+.photo-frame {
+  width: 150px; height: 150px; border-radius: 50%;
+  margin: 0 auto 16px;
+  border: 5px solid #ffd93d;
+  box-shadow: 0 0 0 8px rgba(255,217,61,0.12), 0 14px 40px rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #2a1a3e, #1a0a2e);
+  font-size: 80px;
+  animation: spinPop 0.9s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes spinPop {
+  from { transform: rotate(-180deg) scale(0); opacity: 0; }
+  to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+.photo-label { font-family:'Fredoka One',cursive; font-size: 1.4rem; color: #ffd93d; margin-bottom: 8px; }
+.photo-caption { font-size: 0.88rem; color: #bbb; line-height: 1.7; font-style: italic; }
+
+/* BRAIN */
+.brain-e { font-size: 96px; display: block; margin: 0 auto 14px; animation: brainglow 1.1s ease-in-out infinite; }
+@keyframes brainglow {
+  0%,100% { filter: drop-shadow(0 0 6px rgba(255,107,157,0.4)); transform: scale(1) rotate(-2deg); }
+  50%      { filter: drop-shadow(0 0 28px rgba(255,107,157,1)); transform: scale(1.12) rotate(2deg); }
+}
+.brain-text {
+  font-size: 0.9rem; color: #d0cce0; line-height: 1.8;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px; padding: 16px 18px;
+  border-left: 4px solid #ffd93d;
+  text-align: left; margin-top: 14px;
+}
+.brain-text strong { color: #ff6b9d; }
+.brain-text em { color: #ffd93d; }
+
+.btn-restart {
+  margin-top: 22px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #999;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  padding: 10px 26px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-restart:hover { background: rgba(255,255,255,0.13); }
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<div class="stars" id="stars"></div>
+<div class="conf-wrap" id="confetti"></div>
+
+<!-- PAGE 1: INTRO -->
+<div class="page active" id="p-intro">
+  <span class="big-e">🎂</span>
+  <div class="age-badge">🎉 Turning 17 🎉</div>
+  <h1>Happy Birthday,<br>Nandini!</h1>
+  <div class="roast-box">
+    Dear <strong>Nandini</strong>, you are <em>17 today!</em> 🎉 That means you have been alive for 17 whole years… and in all those years, not once — not even by accident — have you become addicted to studying. Scientists are baffled. 📚🚫🧠<br><br>
+    17 is a funny age. You're old enough to think you know everything, but young enough that your parents still don't let you do anything. Classic. 😂<br><br>
+    You're basically <strong>one year away from being an adult</strong> — which means this is your last chance to use "I'm just a kid" as an excuse. Use it wisely. 🚨<br><br>
+    Anyway, enough talking. You have a <em>surprise waiting.</em> Let's go! 👇
+  </div>
+  <button class="btn btn-pink" onclick="go('p-intro','p-cake')">🎂 Open Your Surprise!</button>
+</div>
+
+<!-- PAGE 2: CAKE + COUNTDOWN -->
+<div class="page" id="p-cake">
+  <h2>🎂 Your Birthday Cake!</h2>
+  <div class="cake-wrap" id="cakeWrap">
+    <svg class="cake-svg" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="75" cy="128" rx="58" ry="9" fill="#000" opacity="0.3"/>
+      <rect x="14" y="82" width="122" height="42" rx="12" fill="#e74c3c"/>
+      <rect x="14" y="78" width="122" height="12" rx="6" fill="#ff6b6b"/>
+      <path d="M14 86 Q26 72 38 86 Q50 72 62 86 Q74 72 86 86 Q98 72 110 86 Q122 72 136 86" fill="none" stroke="white" stroke-width="3" opacity="0.45"/>
+      <rect x="28" y="96" width="9" height="3.5" rx="1.5" fill="#ffd93d" transform="rotate(-15 28 96)"/>
+      <rect x="54" y="103" width="9" height="3.5" rx="1.5" fill="#4d96ff" transform="rotate(20 54 103)"/>
+      <rect x="83" y="95" width="9" height="3.5" rx="1.5" fill="#6bcb77" transform="rotate(-5 83 95)"/>
+      <rect x="112" y="101" width="9" height="3.5" rx="1.5" fill="#ff922b" transform="rotate(10 112 101)"/>
+      <rect x="30" y="50" width="90" height="34" rx="10" fill="#e91e8c"/>
+      <rect x="30" y="46" width="90" height="12" rx="6" fill="#ff69b4"/>
+      <path d="M30 54 Q42 42 54 54 Q66 42 78 54 Q90 42 102 54 Q114 42 120 54" fill="none" stroke="white" stroke-width="2.5" opacity="0.45"/>
+      <rect x="44" y="62" width="8" height="3" rx="1.5" fill="#ffd93d" transform="rotate(30 44 62)"/>
+      <rect x="67" y="67" width="8" height="3" rx="1.5" fill="white" transform="rotate(-20 67 67)"/>
+      <rect x="91" y="60" width="8" height="3" rx="1.5" fill="#6bcb77" transform="rotate(10 91 60)"/>
+      <rect x="48" y="28" width="9" height="20" rx="2.5" fill="#ffd93d"/>
+      <rect x="70" y="22" width="9" height="26" rx="2.5" fill="#ff6b9d"/>
+      <rect x="92" y="28" width="9" height="20" rx="2.5" fill="#4d96ff"/>
+      <ellipse class="flame" id="fl1" cx="52.5" cy="25" rx="4.5" ry="7" fill="#ff922b"/>
+      <ellipse class="flame" id="fl2" cx="74.5" cy="19" rx="4.5" ry="7" fill="#ffd93d"/>
+      <ellipse class="flame" id="fl3" cx="96.5" cy="25" rx="4.5" ry="7" fill="#ff922b"/>
+      <ellipse id="fi1" cx="52.5" cy="26" rx="2" ry="3.5" fill="rgba(255,255,255,0.6)"/>
+      <ellipse id="fi2" cx="74.5" cy="20" rx="2" ry="3.5" fill="rgba(255,255,255,0.6)"/>
+      <ellipse id="fi3" cx="96.5" cy="26" rx="2" ry="3.5" fill="rgba(255,255,255,0.6)"/>
+    </svg>
+  </div>
+  <p class="blow-hint">Make a wish, Nandini! 💫<br>Get ready to blow…</p>
+  <div id="countdown-display" style="min-height:90px; display:flex; align-items:center; justify-content:center; flex-direction:column;"></div>
+</div>
+
+<!-- PAGE 3: GIFT -->
+<div class="page" id="p-gift">
+  <h2>🎁 There's a Gift for You!</h2>
+  <span class="gift-e">🎁</span>
+  <p class="suspense">Ohhh something VERY special is inside…<br>Brace yourself, Nandini. 😈👀</p>
+  <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+</div>
+
+<!-- PAGE 4: PHOTO -->
+<div class="page" id="p-photo">
+  <h2>🎀 Your Gift Is…</h2>
+  <p class="photo-caption" style="margin-top:4px;">
+    
+  </p>
+  <div class="roast-box" style="margin-top:14px; margin-bottom:0; border-left-color:#ffd93d; font-size:0.88rem;">
+    💛 Me being your friend is already the biggest birthday gift you got today.<br><br>
+    It's really hard to find a friend who is <strong>smart, caring, understanding and gorgeous</strong> ✨ — but you found me. 💅<br><br>
+    So honestly? You're one of the lucky ones. 🍀😌what could be a better gift? Nothing. The answer is nothing.<br>
+  </div>
+  <br>
+  <button class="btn btn-pink" style="font-size:1rem; padding:13px 30px; margin-top:8px;" onclick="go('p-photo','p-brain'); spawnConfetti(40,true);">🎁 Wait… there's another gift!</button>
+</div>
+
+<!-- PAGE 5: BRAIN -->
+<div class="page" id="p-brain">
+  <h2>🧠 …AND ALSO THIS!</h2>
+  <span class="brain-e">🧠</span>
+  <div class="brain-text">
+    A <strong>BRAND NEW BRAIN!</strong> 🧠<br><br>
+    Yes, Nandini. Because yours has clearly been <em>completely used up</em> since 2022. The loading icon has been spinning for so long that even the loading icon gave up and went home. 💀😂<br><br>
+    This brain comes with:
+    <br>✅ Ability to reply to messages <em>within a day</em>
+    <br>✅ Knowing where your stuff is without asking everyone else
+    <br>✅ Remembering things people told you <em>literally 5 minutes ago</em>
+    <br>✅ Not panicking before every exam and then acing it anyway 😤<br><br>
+    <em>Warranty void if used for overthinking at 2am.</em> Which means, let's be honest, the warranty is already void. 💀<br><br>
+    <strong>Happy 17th Birthday, Nandini!! 🎉🎂💖</strong><br>
+    You're smart, funny, and one year closer to figuring out life. I believe in you. (Please reply to texts though.) 😭
+  </div>
+  <button class="btn-restart" onclick="restart()">🔄 Start Over</button>
+</div>
+
+<script>
+// STARS
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 100; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2.5 + 0.8;
+  s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+1).toFixed(1)}s;`;
+  starsEl.appendChild(s);
+}
+
+// CONFETTI
+const confEl = document.getElementById('confetti');
+const cols = ['#ff6b9d','#ffd93d','#6bcb77','#4d96ff','#ff922b','#c800ff','#ffffff'];
+function spawnConfetti(n, once) {
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div');
+    d.className = 'conf';
+    const sz = Math.random() * 9 + 4;
+    const fd = (Math.random() * 4 + 2.5).toFixed(1);
+    const delay = once ? (Math.random() * 0.4).toFixed(1) : (Math.random() * 7).toFixed(1);
+    d.style.cssText = `width:${sz}px;height:${sz*(Math.random()>0.5?1:2.8)}px;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>0.5?'50%':'3px'};--fd:${fd}s;--fdelay:${delay}s;transform:rotate(${Math.random()*360}deg);`;
+    confEl.appendChild(d);
+    if (once) setTimeout(() => d.remove(), (parseFloat(fd)+parseFloat(delay))*1000+300);
+  }
+}
+spawnConfetti(70, false);
+
+// PAGE NAV
+function go(from, to) {
+  document.getElementById(from).classList.remove('active');
+  setTimeout(() => document.getElementById(to).classList.add('active'), 80);
+}
+
+// COUNTDOWN THEN BLOW
+let countdownDone = false;
+function go_cake() {
+  go('p-intro','p-cake');
+  if (!countdownDone) {
+    countdownDone = true;
+    startCountdown();
+  }
+}
+
+document.getElementById('p-intro').querySelector('.btn').onclick = () => go_cake();
+
+function startCountdown() {
+  const display = document.getElementById('countdown-display');
+  const steps = [
+    { text: '3', cls: 'countdown-num', delay: 600 },
+    { text: '2', cls: 'countdown-num', delay: 1600 },
+    { text: '1', cls: 'countdown-num', delay: 2600 },
+    { text: '💨 BLOW!', cls: 'blow-word', delay: 3600 },
+  ];
+
+  steps.forEach(({ text, cls, delay }) => {
+    setTimeout(() => {
+      display.innerHTML = `<span class="${cls}">${text}</span>`;
+      if (text === '💨 BLOW!') {
+        blowCandles();
+      }
+    }, delay);
+  });
+}
+
+function blowCandles() {
+  // Kill flames
+  ['fl1','fl2','fl3','fi1','fi2','fi3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.transition='opacity 0.5s'; el.style.opacity='0'; el.style.animation='none'; }
+  });
+
+  // Smoke puffs
+  const wrap = document.getElementById('cakeWrap');
+  [36, 52, 68].forEach((left, i) => {
+    setTimeout(() => {
+      const puff = document.createElement('span');
+      puff.className = 'smoke-puff';
+      puff.textContent = '💨';
+      puff.style.cssText = `left:${left}px;top:8px;`;
+      wrap.appendChild(puff);
+      setTimeout(() => puff.remove(), 1300);
+    }, i * 160);
+  });
+
+  // After 1.8s → gift page
+  setTimeout(() => {
+    go('p-cake', 'p-gift');
+    setTimeout(() => {
+      document.getElementById('prog').style.width = '100%';
+    }, 120);
+    // 3s → photo
+    setTimeout(() => {
+      go('p-gift', 'p-photo');
+      spawnConfetti(28, true);
+    }, 3100);
+  }, 1800);
+}
+
+function restart() {
+  ['p-cake','p-gift','p-photo','p-brain'].forEach(id => document.getElementById(id).classList.remove('active'));
+  countdownDone = false;
+  ['fl1','fl2','fl3','fi1','fi2','fi3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.opacity='1'; el.style.animation=''; el.style.transition=''; }
+  });
+  document.getElementById('countdown-display').innerHTML = '';
+  const prog = document.getElementById('prog');
+  prog.style.transition = 'none';
+  prog.style.width = '0%';
+  setTimeout(() => document.getElementById('p-intro').classList.add('active'), 80);
+}
+</script>
+</body>
+</html>
